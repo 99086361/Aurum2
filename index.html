@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aurum</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+</head>
+
+<body>
+
+<!-- TITLE SCREEN -->
+<div class="screen active" id="title-screen">
+  <h1>AURUM</h1>
+  <p>Where lineage meets longing.</p>
+  <button id="enter">Enter Society</button>
+</div>
+
+<!-- TUTORIAL SCREEN -->
+<div class="screen" id="tutorial-screen">
+  <h2>The Rules of Courtship</h2>
+  <p>
+    Swipe right to express favor.<br />
+    Swipe left to decline discreetly.
+  </p>
+  <button id="begin">Begin Introductions</button>
+</div>
+
+<!-- APP SCREEN -->
+<div class="screen" id="app-screen">
+
+  <!-- INTRODUCTIONS -->
+  <div class="page active" id="page-introductions">
+    <div class="profile-card">
+      <div class="swipe-icon accept-icon">
+  <i class="fa-solid fa-heart"></i>
+</div>
+<div class="swipe-icon reject-icon">
+  <i class="fa-solid fa-heart-crack"></i>
+</div>
+
+      <img id="profile-img" alt="Profile photo" />
+      <h3 id="profile-name"></h3>
+      <p id="profile-bio"></p>
+
+      <div class="actions">
+        <button id="decline">Decline</button>
+        <button id="favor">Favor</button>
+      </div>
+
+      <button id="view-profile">View Full Profile</button>
+    </div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div class="page" id="page-messages">
+    <h3>Correspondence</h3>
+    <div id="chat-list"></div>
+  </div>
+
+  <!-- CONVERSATION -->
+  <div class="page" id="page-conversation">
+    <button id="back-to-inbox">← Correspondence</button>
+    <h3 id="chat-name"></h3>
+    <div id="chat-log"></div>
+  </div>
+
+  <!-- COMPLETION PAGE -->
+  <div class="page" id="page-complete">
+    <h2>Introductions Concluded</h2>
+    <p>
+      All eligible members of society have now been reviewed.<br />
+      Further introductions will be arranged at a later date.
+    </p>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div class="page" id="page-about">
+    <h3>About Aurum</h3>
+    <p>
+      Aurum is a curated courtship experience created by founders Parker Steele, Logan Hicks, and Peyton Caldwell.
+      Website/code design by Parker Steele.
+      Profile design by Logan Hicks.
+      Art assets by Peyton Caldwell.
+    </p>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button data-page="introductions">
+      <i class="fa-solid fa-heart"></i>
+    </button>
+
+    <button data-page="messages">
+      <i class="fa-solid fa-envelope"></i>
+      <span id="badge" class="badge hidden">1</span>
+    </button>
+
+    <button data-page="about">
+      <i class="fa-solid fa-circle-info"></i>
+    </button>
+  </div>
+
+</div>
+
+<!-- FULL PROFILE MODAL -->
+<div id="profile-modal" class="modal">
+  <div class="modal-content scrollable">
+    <button class="close-modal">×</button>
+
+    <h3 id="modal-name"></h3>
+
+    <div class="photo-carousel">
+      <button id="photo-prev">‹</button>
+      <img id="modal-photo" />
+      <button id="photo-next">›</button>
+    </div>
+
+    <p id="modal-fullbio"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

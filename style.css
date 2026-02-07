@@ -1,0 +1,352 @@
+/* =====================
+   GLOBAL
+   ===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: #0f1115;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  color: #e6e2d8;
+}
+
+/* =====================
+   HEADINGS & TEXT
+   ===================== */
+h1, h2, h3 {
+  color: #d4c28a;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* =====================
+   BUTTONS
+   ===================== */
+button {
+  background: none;
+  border: 1px solid #bfa76a;
+  color: inherit;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: rgba(191,167,106,0.15);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* =====================
+   SCREEN CONTAINER
+   ===================== */
+.screen {
+  position: absolute;
+  width: 420px;
+  height: 640px;
+  padding: 24px;
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* =====================
+   PAGES
+   ===================== */
+.page {
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* =====================
+   PROFILE CARD
+   ===================== */
+.profile-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  border: 1px solid #bfa76a;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.profile-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 16px;
+  border: 1px solid #bfa76a;
+  border-radius: 14px;
+  text-align: center;
+
+  /* 🔑 THIS IS WHAT MAKES SWIPING WORK */
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* ACCEPT / REJECT GLOW */
+.profile-card.accept {
+  border-color: #3aa76d !important;
+  box-shadow:
+    0 0 18px rgba(58, 167, 109, 0.6),
+    inset 0 0 0 1px rgba(58, 167, 109, 0.4);
+}
+
+.profile-card.reject {
+  border-color: #a73a3a !important;
+  box-shadow:
+    0 0 18px rgba(167, 58, 58, 0.6),
+    inset 0 0 0 1px rgba(167, 58, 58, 0.4);
+}
+
+
+/* SWIPE MOTION */
+.profile-card.swipe-right {
+  transform: translateX(420px) rotate(8deg);
+  opacity: 0;
+}
+
+.profile-card.swipe-left {
+  transform: translateX(-420px) rotate(-8deg);
+  opacity: 0;
+}
+
+/* Swipe states */
+.profile-card.accept {
+  border-color: #3aa76d;
+}
+
+.profile-card.reject {
+  border-color: #a73a3a;
+}
+
+.profile-card.swipe-right {
+  transform: translateX(400px);
+  opacity: 0;
+}
+
+.profile-card.swipe-left {
+  transform: translateX(-400px);
+  opacity: 0;
+}
+
+/* =====================
+   ACTION BUTTONS
+   ===================== */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+
+/* =====================
+   BOTTOM NAV
+   ===================== */
+.bottom-nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #bfa76a;
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.bottom-nav button {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #a73a3a;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =====================
+   CHAT LIST
+   ===================== */
+.chat-row {
+  width: 100%;
+  border: 1px solid #bfa76a;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.chat-row:hover {
+  background: rgba(191,167,106,0.08);
+}
+
+/* =====================
+   MODAL (FULL PROFILE)
+   ===================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: #16181d;
+  border: 1px solid #bfa76a;
+  border-radius: 16px;
+  padding: 24px;
+  width: 90%;
+  max-width: 400px;
+  position: relative;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+}
+.profile-card {
+  transition:
+    transform 0.6s ease,
+    opacity 0.6s ease,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.photo-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.photo-carousel img {
+  max-width: 80%;
+  border-radius: 10px;
+}
+
+.photo-carousel button {
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+#chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-item {
+  border: 1px solid rgba(255, 215, 160, 0.4);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.2s ease;
+}
+
+.chat-item:hover {
+  background: rgba(255, 215, 160, 0.08);
+}
+
+.chat-name {
+  font-weight: 600;
+}
+
+.chat-preview {
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.swipe-icon {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.2);
+  font-size: 64px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.accept-icon {
+  color: #3cff6f;
+}
+
+.reject-icon {
+  color: #ff4b4b;
+}
+
+/* When swiping */
+.profile-card.accept .accept-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.4);
+}
+
+.profile-card.reject .reject-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.4);
+}
